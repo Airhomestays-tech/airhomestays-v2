@@ -1,0 +1,10 @@
+# Smoke flow: the app launches and shows the shell screen.
+# Run against a development or preview build installed on a simulator/emulator:
+#   maestro test .maestro/smoke.yaml
+# Use appId com.airhomestays.app.dev for development builds.
+appId: ${APP_ID || "com.airhomestays.app.dev"}
+---
+- launchApp:
+    clearState: true
+- assertVisible: 'Airhomestays'
+- assertVisible: 'Read the migration guide'
