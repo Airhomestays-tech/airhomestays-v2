@@ -1,41 +1,10 @@
 {
-  "cSpell.words": [
-    "autodocs",
-    "bools",
-    "BSON",
-    "Chamas",
-    "Dripsy",
-    "ianvs",
-    "localforage",
-    "manypkg",
-    "moti",
-    "nativewind",
-    "Parens",
-    "Pesa",
-    "prettiercache",
-    "shadcn",
-    "shemas",
-    "solito",
-    "sonner",
-    "superjson",
-    "tsbuildinfo",
-    "tsnd",
-    "Turborepo",
-    "typecheck",
-    "VIEWPORTS"
-  ],
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit"
   },
-  "editor.formatOnSave": true,
-  "eslint.workingDirectories": [
-    {
-      "mode": "auto"
-    }
-  ],
-  "tailwindCSS.experimental.configFile": "./configs/tailwind/index.ts",
-  "tailwindCSS.experimental.classRegex": [
-    ["clsx\\(([^)]*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"]
-  ],
-
+  "eslint.workingDirectories": [{ "mode": "auto" }],
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "tailwindCSS.experimental.configFile": "apps/mobile/tailwind.config.js"
 }
