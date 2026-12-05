@@ -1,16 +1,9 @@
-import baseConfig from '@mj/tailwind'
-
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
-    './app/**/*.{js,jsx,ts,tsx}',
-    '../../packages/ui/pages/**/*.{ts,tsx}',
-    '../../packages/ui/components/**/*.{ts,tsx}',
-    '../../packages/ui/providers/**/*.{ts,tsx}',
+    './src/**/*.{js,jsx,ts,tsx}',
+    '../../packages/ui/src/**/*.{js,jsx,ts,tsx}',
+    '../../packages/app/features/**/*.{js,jsx,ts,tsx}',
   ],
-  presets: [baseConfig, require('nativewind/preset')],
-  theme: {
-    extend: {},
-  },
-  plugins: [],
+  presets: [require('@airhomestays/ui/tailwind-preset')],
 }
