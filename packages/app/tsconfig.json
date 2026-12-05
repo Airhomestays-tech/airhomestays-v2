@@ -1,0 +1,4 @@
+{
+  "extends": "@airhomestays/tsconfig/react-native.json",
+  "include": ["features"]
+}

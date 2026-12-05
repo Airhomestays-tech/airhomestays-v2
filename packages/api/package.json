@@ -1,0 +1,35 @@
+{
+  "name": "@airhomestays/api",
+  "private": true,
+  "version": "0.1.0",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "codegen": "graphql-codegen --config codegen.ts",
+    "schema:pull": "graphql-codegen --config codegen.schema.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "jest",
+    "clean": "rm -rf .turbo node_modules coverage"
+  },
+  "dependencies": {
+    "@graphql-typed-document-node/core": "^3.2.0",
+    "graphql": "^16.15.0"
+  },
+  "devDependencies": {
+    "@airhomestays/eslint": "workspace:*",
+    "@airhomestays/tsconfig": "workspace:*",
+    "@graphql-codegen/cli": "^8.0.0",
+    "@graphql-codegen/client-preset": "^7.0.1",
+    "@graphql-codegen/schema-ast": "^7.0.0",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.0.0",
+    "eslint": "^9.39.5",
+    "jest": "^30.5.2",
+    "jest-expo": "~58.0.16",
+    "msw": "^2.15.0",
+    "typescript": "~6.0.3"
+  }
+}
