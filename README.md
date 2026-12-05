@@ -1,140 +1,102 @@
-# Turborepo Starter Repo For Expo apps (React Native), Storybook, NextJS, Solito & NestJs as API
+# Airhomestays
 
-![readme-img](https://github.com/Marknjo/portfolio-mark/assets/19428492/90905e44-76fc-4484-941d-395b7a217d41)
+Monorepo for the Airhomestays React Native app, which replaces the native
+Android (`Airhomestays-tech/Android-Code`) and iOS (`Airhomestays-tech/ios`)
+apps. Features move over one at a time; see [docs/migration](docs/migration/README.md).
+The GraphQL API lives in its own repository.
 
-## 🔦 About
+## Stack
 
-This monorepo is a starter for an Expo + Next.js + NestJs app using [Expo Router](https://expo.github.io/router/) with a design system package using react-native-web storybook and ui styled with Tailwind powered by Nativewind.
+| Area    | Choice                                                                          |
+| ------- | ------------------------------------------------------------------------------- |
+| App     | Expo SDK 58, React Native 0.88 (New Architecture), React 19.3, Expo Router      |
+| Styling | NativeWind 4 (Tailwind CSS 3) with a shared preset in `@airhomestays/ui`        |
+| Data    | GraphQL with graphql-codegen typed documents, TanStack Query                    |
+| i18n    | i18next, 7 languages (en, es, fr, it, pt, he, ar), RTL for he and ar            |
+| Tests   | Jest (jest-expo), React Native Testing Library 14, MSW, Maestro                 |
+| Tooling | pnpm 10 workspaces, Turborepo 2, TypeScript 6 strict, ESLint 9, Prettier, husky |
+| Builds  | EAS Build (development, preview, production profiles)                           |
 
-[Nativewind](https://www.nativewind.dev/) allows us to write components both for web and React Native with no overhead. I've also integrated [RadixUI](https://www.radix-ui.com/) library, thanks to ShadCn ui lib that proposes decoupled copy & pastable components rather than a ui library. This allows an easy conversion of web only components to reusable React Native & Web.
+## Layout
 
-For ease of rendering semantic elements on web, the ui lib uses `as` property on all View Types and Text components to allow web remain web an react native, native.
-
-## 🤕🤯 Headaches
-
-There is an attempt to include Moti animation in the ui library, however, as the time of integration, Moti does not play well with web & storybook. I've completely decoupled those components that relies on Moti to only React Native. This allows us to use a simple utility called `isMobile/isWeb` that checks platform. Not ideal, by in the meantime it works.
-
-There is also an issue with Solito `TextLink` & `MotiLink`. Since I've had an issue with `Moti`, I'm not using moti link on any web component or any component going through `StoryBook`, for now. For Solito `TextLink`, it is throwing warning related with useSelect & selector prop, however, the link is not problematic. I'll keep watching this for future updates & fixes.
-
-All components coming from UI lib to web app (nestjs) must be declared with "use client", for now.
-
-> **NOTE:** All Buttons include a Text component, which renders a Text in React native & span in web. This has to do with how React Native works. You can style text & button using usual Tailwind styling technics and the component will apply styles correctly to each component, button/Pressable or text/span. Also, for the web you can replace completely the text component with your own custom component i.e. Icons, by passing asChild prop.
-
-## 📦 Included packages
-
-- `solito` for cross-platform navigation
-- `moti` for animations (works only on Expo - partially on web with errors)
-- `Tailwind/NativeWind/ShadCn/RadixUI` for theming/design (you can bring your own, too)
-- Storybook 7+ - `@storybook/addon-react-native-web` `@storybook/react-vite`
-- `Expo` - Expo File based router SDK 49+
-- `Next.js` 13+
-- `Nest.js` 10+
-- `React Query` 5+ - great for server side state management
-
-## 🗂 Folder layout
-
-> **NOTE**: This app uses pnpm as it's package manager & turbo repo. To make expo play nicely with monorepo i've enabled node-linker=hoisted and a few configs in expo project, see mobile configs & examples. All packages & apps uses @mj/ prefix as module names. This is my organization name, can change it to suit yours
-
-- `apps` entry points for each app
-
-  - `mobile`
-    - `src` all components native to expo will be based in this dir (I've also added ts config for ease of imports, also there extra folders incase you may want to use them)
-      - `app` all your file system routing needs on iOS and Android.
-  - `web`
-    - `src`
-    - `app` - NestJs Router
-  - `api` - NestJs api
-    - `secret-generator.mjs` - file helps generate unique secrets/passwords
-    - `src` - all api modules goes in here
-
-- `configs` as of v0.1.0 configs are in their own workspace
-  - `tsconfig` - customizes typescript configurations
-  - `tailwind` - customize tailwind config here
-  - `eslint`   - all customized eslint configs
-  - `prettier` - prettier custom configs - run example `pnpm -F web format`. Note there is still `.prettierrc` in the monorepo directory. If you do not like running cli to format, comment/remove the `"prettier": "@mj/prettier"` settings in each **package.json** file like in the `@mj/api`. Removing it will default to the global prettier settings & on every save prettier will format the document as usual.
-
-- `packages` shared packages across apps
-  - `storybook` Your workshop residence
-
-    - `stories` - create all stories in this folder. NOTE: due to setup it is not possessible to colocate component, since we're using ui
-    - `components` - display/views template wrappers for your stories, inspired by Rewind UI
-    - `.storybook`
-    - `types`
-
-  - `ui` Build all your ui in this module and import final components to different routes in your mobile & web apps
-
-    - `component` - collection of components
-    - `pages` - mobile screens & web app pages
-      - `components` - organize each folder by feature; easy to test and to work with storybook design paradigm system
-    - `utility` - tailwind theme & other utils
-    - `provider` (all the providers that wrap the app, and some no-ops for Web.)
-
-  - `api-lib` not essential, but a placeholder incase you need to share types, stubs, fetch api composition of sharable api request that can't stay in your ui package
-
-## 🏁 Start the app
-
-- Install dependencies: `pnpm i`
-
-- All aps: `pnpm dev`
-
-  - Runs turbo `pnpm dev` - does not run mobile - requires interactive terminal/cmd.
-
-- Expo local dev: `pnpm -F mobile dev` (required for interactive terminal)
-
-  - Runs `expo start --android` NOTE: I'm on window & linux, 🤭 not meant for `ios`
-
-- Nest.js local dev: `pnpm -F api dev` or `pnpm dev -F @mj/api`
-  - Runs `pnpm dev nest`
-- Next.js local dev: `pnpm -F web dev` or `pnpm dev -F @mj/web`
-
-  - Runs `pnpm next`
-
-- storybook local dev: `pnpm -F storybook dev` or `pnpm dev -F @mj/storybook`
-  - Runs `pnpm storybook`
-
-> **NOTE:** use similar commands to run builds & tests & eslint
-
-## 🆕 Add new dependencies
-
-run `pnpm add -F @mj/<lib>`
-
-Example: install `@types/node` in web app run: `pnpm add @types/node -F @mj/wev`
-
-> **NOTE**:
->
-> - Swap similar command for `update` & `remove` of a node module package
-> - With Expo pay attention to packages compatibility, sometimes you'll have to downgrade some packages to resolve the dependencies
-
-## Using this example
-
-Run the following command:
-
-```sh
-npx create-turbo@latest
+```
+apps/
+  mobile/            Expo app: routes (src/app) and app wiring only
+  web/               Next.js placeholder, kept for a later web client
+packages/
+  api/               GraphQL client, codegen config, operations per feature
+  app/features/      one folder per migrated feature (screens, hooks, tests)
+  core/              pure business logic with unit tests
+  i18n/              i18next setup, locales, language helpers
+  ui/                design tokens, Tailwind preset, base components
+configs/             shared eslint, prettier and tsconfig
+docs/                architecture and migration guides
+scripts/             repo checks (feature boundaries)
 ```
 
-## 🎙 About the creator
+More detail in [docs/architecture.md](docs/architecture.md).
 
-Follow Mark Njoroge on Twitter: [@marknjo7](https://twitter.com/@marknjo7)
+## Requirements
 
-Portfolio: [Mark Njoroge](https://marknjoroge.vercel.app)
+- Node 24 or later (`.nvmrc`)
+- pnpm 10 (`corepack enable`, or `npm i -g pnpm@10`)
+- For native runs: Xcode with an iOS simulator, and/or Android Studio with an emulator
+- An Expo account for EAS builds
 
-## Useful Links
+## Setup
 
-- Learn more about Turborepo - [Turborepo](https://turbo.build)
-- Start using expo router and overall ecosystem of expo - [Expo router](https://docs.expo.dev/routing/introduction/)
-- Learn More about React Native - [React Native](https://reactnative.dev/)
-- Storybook docs - [Storybook](https://turbo.build)
-- I've always admired the sophistication of NestJs, perhaps it's because we share the same name with the creator of the library or maybe I often confuse it with NextJs, but nonetheless, this is one of my favorite - [NestJs](https://nestjs.com/)
-- The only reason we are talking about this setup is because there was a child and now a revered library we all love to use called React, here is their updated website better that it was ever [React](https://react.dev/)
-- They also coined NestJs, ~~complex~~ as it is, thanks to server side components, but one of the best options for fullstack development - [NextJS](https://nextjs.org/)
-- The React Query Team at Tanstack for building awesome solution for server side state management solution - [TanStack Query](https://tanstack.com/query/v5)
-- Styling with Tailwind - [Tailwind](https://tailwindcss.com/)
-- Everything about ShadCn - [ShadCn UI](https://ui.shadcn.com/)
-- Shout out to Fernando Rojo for `Solito` & `Moti` libraries - [Solito](https://solito.dev/) & [Moti](https://solito.dev/usage/moti-link)
+```bash
+pnpm install
+cp apps/mobile/.env.example apps/mobile/.env.local
+```
 
-Inspired by Fernando Rojo on Twitter: [@FernandoTheRojo](https://twitter.com/fernandotherojo)
+## Commands
 
-## 📝 FOOTNOTES
+| Command                                       | What it does                                                                |
+| --------------------------------------------- | --------------------------------------------------------------------------- |
+| `pnpm mobile`                                 | Start the Expo dev server                                                   |
+| `pnpm --filter @airhomestays/mobile ios`      | Build and run a development build on the iOS simulator                      |
+| `pnpm --filter @airhomestays/mobile android`  | Build and run a development build on an Android emulator                    |
+| `pnpm web`                                    | Start the Next.js placeholder on http://localhost:3005                      |
+| `pnpm lint`                                   | ESLint in every package, the feature boundary check and the workspace check |
+| `pnpm typecheck`                              | TypeScript in every package                                                 |
+| `pnpm test`                                   | Jest in every package and the script tests                                  |
+| `pnpm format` / `pnpm format:fix`             | Check or apply Prettier                                                     |
+| `pnpm --filter @airhomestays/api schema:pull` | Pull the GraphQL schema from the API                                        |
+| `pnpm --filter @airhomestays/api codegen`     | Generate typed documents from `.graphql` operations                         |
 
-- By default I've disabled github actions & husky, remove .bkp suffixes and enable husky at the package.json by uncommenting script //
+The app uses native modules, so run it in a development build, not Expo Go.
+
+## Environments and builds
+
+`APP_ENV` picks the app identity in `apps/mobile/app.config.ts`:
+
+| `APP_ENV`     | Name                   | Bundle ID / package                             |
+| ------------- | ---------------------- | ----------------------------------------------- |
+| `development` | Airhomestays (Dev)     | `com.airhomestays.app.dev`                      |
+| `preview`     | Airhomestays (Preview) | `com.airhomestays.app.preview`                  |
+| `production`  | Airhomestays           | `com.airhomestays.app` (the current store apps) |
+
+EAS profiles in `apps/mobile/eas.json` set `APP_ENV`. Before the first build:
+
+1. `npx eas-cli@latest init` in `apps/mobile`, then set `EAS_PROJECT_ID` as an EAS environment variable (it is read by `app.config.ts`).
+2. Versions are managed remotely by EAS (`appVersionSource: remote`). Before the first production build, set the Android version code above the current store build (9) and the iOS build number with `npx eas-cli@latest build:version:set`.
+3. Keep secrets in EAS environment variables. Only `EXPO_PUBLIC_*` values reach the app bundle, so never put secrets in them.
+
+```bash
+cd apps/mobile
+npx eas-cli@latest build --profile development --platform ios
+npx eas-cli@latest build --profile preview --platform android
+```
+
+## CI
+
+`.github/workflows/ci.yml` runs on every pull request and on `main`:
+format, lint, typecheck and tests; `expo-doctor` plus an iOS and Android
+JavaScript bundle; and the web build.
+
+## Contributing
+
+Read [docs/migration/README.md](docs/migration/README.md) before starting a
+feature. Branch from `main`, keep pull requests to one feature or one part of
+one, and include tests.

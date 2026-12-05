@@ -1,8 +1,0 @@
-{
-  "extends": "@mj/tsconfig/api-nest.json",
-  "compilerOptions": {
-    "outDir": "./dist",
-    "baseUrl": ".",
-    "tsBuildInfoFile": "node_modules/.cache/tsbuildinfo.json",
-  },
-}

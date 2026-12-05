@@ -1,19 +1,11 @@
-import { fileURLToPath } from 'url'
+import { createRequire } from 'node:module'
 
-/** @typedef {import("prettier").Config} PrettierConfig */
-/** @typedef {import("prettier-plugin-tailwindcss").PluginOptions} TailwindConfig */
-/** @typedef {import("@ianvs/prettier-plugin-sort-imports").PluginConfig} SortImportsConfig */
+// Resolve plugins from this package so they load with isolated pnpm installs.
+const require = createRequire(import.meta.url)
 
-/** @type { PrettierConfig | SortImportsConfig | TailwindConfig } */
+/** @type {import("prettier").Config & import("@ianvs/prettier-plugin-sort-imports").PluginConfig} */
 const config = {
-  plugins: [
-    '@ianvs/prettier-plugin-sort-imports',
-    'prettier-plugin-tailwindcss',
-  ],
-  tailwindConfig: fileURLToPath(
-    new URL('../../configs/tailwind/index.ts', import.meta.url),
-  ),
-  tailwindFunctions: ['cn', 'cva'],
+  plugins: [require.resolve('@ianvs/prettier-plugin-sort-imports')],
   importOrder: [
     '<TYPES>',
     '^(react/(.*)$)|^(react$)|^(react-native(.*)$)',
@@ -21,24 +13,21 @@ const config = {
     '^(expo(.*)$)|^(expo$)',
     '<THIRD_PARTY_MODULES>',
     '',
-    '<TYPES>^@mj',
-    '^@mj/(.*)$',
+    '<TYPES>^@airhomestays',
+    '^@airhomestays/(.*)$',
     '',
-    '<TYPES>^[.|..|~]',
-    '^~/',
+    '<TYPES>^[.]',
+    '^@/',
     '^[../]',
     '^[./]',
   ],
-  importOrderParserPlugins: ['typescript', 'jsx', 'decorators-legacy'],
-  importOrderTypeScriptVersion: '4.4.0',
-  // Custom- Personal Preferences
+  importOrderTypeScriptVersion: '5.0.0',
   tabWidth: 2,
   semi: false,
   trailingComma: 'all',
   printWidth: 80,
   arrowParens: 'avoid',
   singleQuote: true,
-  endOfLine: 'auto',
 }
 
 export default config
